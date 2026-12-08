@@ -1,0 +1,10 @@
+"metrica","valor"
+"umbral",0.0781
+"VP",308
+"FP",1921
+"FN",171
+"VN",3600
+"sensibilidad",0.643
+"especificidad",0.6521
+"precision",0.1382
+"exactitud",0.6513

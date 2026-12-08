@@ -1,0 +1,56 @@
+##### 1/3 Generando datos simulados #####
+Precios simulados: 1043 días x 4 instrumentos -> data/precios_simulados.csv
+
+##### 2/3 Análisis de VaR / ES y backtesting #####
+Rendimientos: 1042 días, 4 activos
+Valor del portafolio: 3,335,311.10 MXN
+  WALMEX CEMEXCPO  MBONO34   USDMXN 
+  0.1329   0.1575   0.5141   0.1955 
+
+=== VaR y ES a 1 día (MXN) ===
+ nivel                              metodo      VaR       ES VaR_pct ES_pct
+  0.95 Suma de VaR individuales (corr = 1) 56506.22       NA    1.69     NA
+  0.95              Normal con covarianzas 34484.52 43244.97    1.03   1.30
+  0.95                Simulación histórica 31518.76 44665.55    0.95   1.34
+  0.95                  Monte Carlo normal 33682.05 42212.99    1.01   1.27
+  0.99 Suma de VaR individuales (corr = 1) 79917.82       NA    2.40     NA
+  0.99              Normal con covarianzas 48772.11 55876.48    1.46   1.68
+  0.99                Simulación histórica 48872.35 67859.16    1.47   2.03
+  0.99                  Monte Carlo normal 47329.01 54439.63    1.42   1.63
+
+Diversificación (95%): la suma de VaR individuales sobreestima el VaR con covarianzas en 63.9%
+
+=== Backtesting (ventana de 250 días; 792 días evaluados) ===
+ nivel               metodo dias excepciones tasa_obs_pct tasa_esperada_pct
+  0.95  Normal (cov, 250 d)  792          30         3.79                 5
+  0.95    Histórico (250 d)  792          41         5.18                 5
+  0.95 EWMA (lambda = 0.94)  792          42         5.30                 5
+  0.99  Normal (cov, 250 d)  792          10         1.26                 1
+  0.99    Histórico (250 d)  792           7         0.88                 1
+  0.99 EWMA (lambda = 0.94)  792          13         1.64                 1
+ kupiec_p christoffersen_p exc_ultimos_250 semaforo_basilea
+   0.1026           0.4444              17             <NA>
+   0.8204           0.5487              20             <NA>
+   0.6983           0.8687              19             <NA>
+   0.4754           0.6128               6         amarillo
+   0.7375           0.7237               3            verde
+   0.0968           0.0151               6         amarillo
+
+Lectura: p < 0.05 en Kupiec = la tasa de excepciones NO es la esperada;
+         p < 0.05 en Christoffersen = las excepciones se AGRUPAN (el modelo reacciona tarde).
+
+Figuras guardadas en figures/
+
+##### 3/3 Pruebas automáticas #####
+  OK - Kupiec con tasa exacta da LR = 0 
+  OK - Kupiec rechaza 30 excepciones en 250 días al 99% 
+  OK - Christoffersen rechaza excepciones agrupadas 
+  OK - Christoffersen no rechaza excepciones repartidas 
+  OK - Semáforo de Basilea 
+  OK - VaR con covarianzas <= suma de VaR individuales (diversificación) 
+  OK - ES normal > VaR normal 
+  OK - ES histórico >= VaR histórico 
+  OK - VaR 99% > VaR 95% 
+  OK - Monte Carlo coincide con el VaR normal (tolerancia 3%) 
+  OK - Con un solo activo, suma = covarianzas 
+Todas las pruebas pasaron.

@@ -1,0 +1,7 @@
+"nivel","metodo","dias","excepciones","tasa_obs_pct","tasa_esperada_pct","kupiec_p","christoffersen_p","exc_ultimos_250","semaforo_basilea"
+0.95,"Normal (cov, 250 d)",792,30,3.79,5,0.1026,0.4444,17,NA
+0.95,"Histórico (250 d)",792,41,5.18,5,0.8204,0.5487,20,NA
+0.95,"EWMA (lambda = 0.94)",792,42,5.3,5,0.6983,0.8687,19,NA
+0.99,"Normal (cov, 250 d)",792,10,1.26,1,0.4754,0.6128,6,"amarillo"
+0.99,"Histórico (250 d)",792,7,0.88,1,0.7375,0.7237,3,"verde"
+0.99,"EWMA (lambda = 0.94)",792,13,1.64,1,0.0968,0.0151,6,"amarillo"

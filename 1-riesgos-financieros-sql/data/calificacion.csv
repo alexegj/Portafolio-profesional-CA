@@ -1,0 +1,7 @@
+id_calificacion,codigo,prob_incumplimiento
+1,AA,0.0010
+2,A,0.0030
+3,BBB,0.0100
+4,BB,0.0350
+5,B,0.0900
+6,CCC,0.2500

@@ -1,0 +1,102 @@
+##### 1/3 Generando datos simulados #####
+Solicitudes simuladas: 20000 | tasa de incumplimiento: 7.98% -> data/solicitudes_credito_simulado.csv
+
+##### 2/3 Modelo, validación, scorecard y pérdida esperada #####
+Solicitudes: 20000 | incumplimientos: 1596 (7.98%)
+Entrenamiento: 14000 (7.98% malos) | Prueba: 6000 (7.98% malos)
+
+=== Information Value (entrenamiento) ===
+               variable     IV fuerza
+        atrasos_previos 0.1094  media
+        ingreso_mensual 0.1016  media
+ relacion_deuda_ingreso 0.0878  débil
+                   edad 0.0855  débil
+    utilizacion_tarjeta 0.0616  débil
+        vivienda_propia 0.0270  débil
+     antiguedad_laboral 0.0224  débil
+            plazo_meses 0.0153 inútil
+       num_dependientes 0.0008 inútil
+
+=== Coeficientes (logit) y odds ratios ===
+                termino estimado error_est p_valor odds_ratio valor_verdadero
+            (Intercept)   3.5934    0.5874  0.0000    36.3562          2.8576
+                   edad  -0.0303    0.0034  0.0000     0.9702         -0.0250
+   log(ingreso_mensual)  -0.6599    0.0591  0.0000     0.5169         -0.6000
+     antiguedad_laboral  -0.0344    0.0094  0.0003     0.9662         -0.0400
+ relacion_deuda_ingreso   2.0998    0.1910  0.0000     8.1647          2.2000
+        atrasos_previos   0.5677    0.0425  0.0000     1.7641          0.5500
+    utilizacion_tarjeta   1.2158    0.1575  0.0000     3.3731          1.1000
+        vivienda_propia  -0.4429    0.0669  0.0000     0.6422         -0.3500
+            plazo_meses   0.0131    0.0026  0.0000     1.0132          0.0120
+       num_dependientes  -0.0198    0.0292  0.4987     0.9804          0.0000
+
+Desvianza nula: 7790.9 | residual: 7164.2 | AIC: 7184.2
+AUC del modelo 'oráculo' (parámetros verdaderos) en prueba: 0.6958  <- techo alcanzable con estas variables
+
+=== Métricas en prueba ===
+               modelo    AUC   Gini     KS  Brier       AUC_ic95
+             Completo 0.6944 0.3889 0.3045 0.0697 [0.671, 0.717]
+ Solo atrasos previos 0.5934 0.1868 0.1687 0.0723           <NA>
+AUC en entrenamiento: 0.7139 (comparar con prueba para detectar sobreajuste)
+
+Umbral de Youden (elegido en entrenamiento): PD >= 0.0781
+       umbral            VP            FP            FN            VN 
+       0.0781      308.0000     1921.0000      171.0000     3600.0000 
+ sensibilidad especificidad     precision     exactitud 
+       0.6430        0.6521        0.1382        0.6513 
+
+=== Calibración por deciles (prueba) ===
+ decil   n pd_media_predicha tasa_observada
+     1 600            0.0178         0.0267
+     2 600            0.0288         0.0400
+     3 600            0.0374         0.0367
+     4 600            0.0459         0.0517
+     5 600            0.0558         0.0533
+     6 600            0.0673         0.0667
+     7 600            0.0820         0.0617
+     8 600            0.1012         0.1067
+     9 600            0.1319         0.1333
+    10 600            0.2288         0.2217
+
+Scorecard: Factor = 28.8539 | Offset = 487.1229 | puntaje 600 <=> odds 50:1 (PD = 1.96%) | +20 puntos duplican las odds
+Puntaje en prueba: mín 473 | mediana 566 | máx 654
+
+=== Escala de calificaciones (misma tabla de PD del Proyecto 1) ===
+ calificacion pd_tabla_proyecto1 solicitudes pd_media_modelo
+           AA              0.001           0              NA
+            A              0.003           2          0.0042
+          BBB              0.010         313          0.0145
+           BB              0.035        2388          0.0375
+            B              0.090        2638          0.0902
+          CCC              0.250         659          0.2220
+ tasa_incumplimiento_obs
+                      NA
+                  0.0000
+                  0.0224
+                  0.0427
+                  0.0872
+                  0.2124
+
+Pérdida esperada (PD x LGD x EAD) = MXN 14,806,228 | pérdida realizada = MXN 14,507,460 | razón = 1.021
+
+Figuras guardadas en figures/
+
+##### 3/3 Pruebas automáticas #####
+  OK - AUC = 1 con separación perfecta 
+  OK - AUC = 0 con ordenamiento invertido 
+  OK - AUC = 0.5 con empates totales 
+  OK - AUC por rangos coincide con el conteo directo de pares 
+  OK - Área trapezoidal de la curva ROC = AUC 
+  OK - AUC de un puntaje aleatorio ≈ 0.5 
+  OK - KS = 1 con separación perfecta 
+  OK - KS = 0 con distribuciones idénticas 
+  OK - Puntaje 600 <=> odds 50:1 
+  OK - Duplicar las odds suma exactamente 20 puntos (PDO) 
+  OK - score_a_pd es la inversa de pd_a_score 
+  OK - Asignación de calificaciones por PD 
+  OK - IV de una variable irrelevante < 0.02 
+  OK - Datos completos, sin valores faltantes 
+  OK - Propiedad de la regresión logística: media de PD ajustada = tasa observada 
+  OK - Los 10 parámetros verdaderos se recuperan (|z| máx = 1.33); dentro del IC 95%: 10 de 10 
+  OK - Signos de los coeficientes acordes con la teoría 
+Todas las pruebas pasaron.

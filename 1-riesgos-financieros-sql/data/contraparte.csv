@@ -1,0 +1,11 @@
+id_contraparte,nombre,rfc,sector,id_calificacion
+1,Grupo Industrial AztlÃ¡n,GIA010203AB1,Industria,3
+2,Comercializadora del BajÃ­o,CBA050607CD2,Comercio,4
+3,Telecom Nacional,TNA990101EF3,Telecomunicaciones,2
+4,EnergÃ­a Limpia del Norte,ELN110315GH4,EnergÃ­a,5
+5,Constructora Vallarta,CVA080820IJ5,ConstrucciÃ³n,5
+6,Banco Regional Occidente,BRO700101KL6,Financiero,1
+7,Alimentos La Sierra,ALS130912MN7,Comercio,6
+8,Aceros del PacÃ­fico,APA040404OP8,Industria,4
+9,PetroquÃ­mica Golfo,PGO950505WX2,EnergÃ­a,3
+10,Farmacias del Valle,FDV210321II2,Comercio,4

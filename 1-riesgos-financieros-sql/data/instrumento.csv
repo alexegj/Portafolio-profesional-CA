@@ -1,0 +1,5 @@
+id_instrumento,ticker,nombre,tipo
+1,WALMEX,Wal-Mart de MÃ©xico,AcciÃ³n
+2,CEMEXCPO,Cemex,AcciÃ³n
+3,MBONO34,Bono M Dic-2034,Bono
+4,USDMXN,DÃ³lar / Peso,Divisa

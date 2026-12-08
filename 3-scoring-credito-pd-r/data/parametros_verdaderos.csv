@@ -1,0 +1,11 @@
+"termino","valor_verdadero"
+"(Intercept)",2.8576
+"edad",-0.025
+"log(ingreso_mensual)",-0.6
+"antiguedad_laboral",-0.04
+"relacion_deuda_ingreso",2.2
+"atrasos_previos",0.55
+"utilizacion_tarjeta",1.1
+"vivienda_propia",-0.35
+"plazo_meses",0.012
+"num_dependientes",0
